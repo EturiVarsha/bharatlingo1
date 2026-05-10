@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BharatLingo – Learn Indian Languages, Explore India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron:  #E8581A;
+      --saffron2: #FF7A35;
+      --indigo:   #2D1B69;
+      --indigo2:  #4A2FA0;
+      --gold:     #F0A500;
+      --green:    #1A7A4A;
+      --cream:    #FFF9F3;
+      --cream2:   #FFF3E8;
+      --charcoal: #1C1917;
+      --mid:      #6B5E57;
+      --border:   #EAD8C8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── TOP BAR ─── */
+    .top-bar {
+      background: var(--indigo);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 20px;
+      font-weight: 500;
+    }
+    .top-bar span { color: var(--gold); margin: 0 6px; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(45,27,105,0.1);
+      border-bottom: 3px solid var(--saffron);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.75rem;
+      color: var(--indigo);
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo .logo-dot { color: var(--saffron); }
+    .logo-bindi {
+      width: 10px; height: 10px;
+      background: var(--saffron);
+      border-radius: 50%;
+      display: inline-block;
+      margin-bottom: 2px;
+      box-shadow: 0 0 0 3px rgba(232,88,26,0.2);
+    }
+
+    /* ─── NAV ─── */
+    nav { display: flex; align-items: center; }
+    nav > ul { list-style: none; display: flex; gap: 2px; }
+    nav > ul > li { position: relative; }
+
+    nav > ul > li > a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      border-radius: 6px;
+      transition: background 0.18s, color 0.18s;
+    }
+    nav > ul > li > a:hover,
+    nav > ul > li > a.active {
+      background: var(--saffron);
+      color: #fff;
+    }
+    .caret { font-size: 0.55rem; opacity: 0.5; }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--saffron);
+      border-radius: 0 0 8px 8px;
+      min-width: 220px;
+      box-shadow: 0 12px 32px rgba(45,27,105,0.12);
+      list-style: none;
+      z-index: 999;
+    }
+    .dropdown li a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .dropdown li a:hover {
+      background: var(--cream2);
+      color: var(--saffron);
+      border-left-color: var(--saffron);
+      padding-left: 22px;
+    }
+    nav > ul > li:hover .dropdown { display: block; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span { width: 25px; height: 2px; background: var(--charcoal); display: block; border-radius: 2px; transition: 0.3s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--indigo) 0%, #1A0E44 55%, #2D1B69 100%);
+      color: #fff;
+      padding: 90px 28px 100px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Mandala SVG background */
+    .hero-mandala {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 560px;
+      height: 560px;
+      opacity: 0.07;
+      animation: spin 60s linear infinite;
+    }
+    .hero-mandala-left {
+      position: absolute;
+      left: -180px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      opacity: 0.05;
+      animation: spin 90s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    /* Indian flag stripe accent */
+    .hero-flag-strip {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 30px;
+    }
+    .hero-flag-strip > div {
+      height: 5px;
+      border-radius: 3px;
+    }
+    .flag-s { width: 60px; background: var(--saffron2); }
+    .flag-w { width: 60px; background: #fff; margin: 0 4px; }
+    .flag-g { width: 60px; background: #138808; }
+
+    .hero-scripts {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .hero-script-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 30px;
+      padding: 6px 18px;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(4px);
+      transition: all 0.25s;
+    }
+    .hero-script-pill:hover {
+      background: rgba(240,165,0,0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero h1 {
+      font-family: 'Yatra One', cursive;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      opacity: 0.85;
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.8;
+    }
+
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    .btn-saffron { background: var(--saffron); color: #fff; }
+    .btn-saffron:hover { background: var(--saffron2); }
+    .btn-gold { background: var(--gold); color: var(--indigo); }
+    .btn-gold:hover { background: #ffc429; }
+    .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* ─── LANGUAGES GRID ─── */
+    .languages-section {
+      background: var(--indigo);
+      padding: 72px 28px;
+    }
+    .languages-inner { max-width: 1240px; margin: 0 auto; }
+
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+    .section-title p { font-size: 0.9rem; font-weight: 300; max-width: 500px; margin: 0 auto; }
+    .section-title .bar {
+      width: 50px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+    .section-title.light h2 { color: #fff; }
+    .section-title.light p { color: rgba(255,255,255,0.65); }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .lang-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 28px 16px 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .lang-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+    .lang-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+      border-color: rgba(240,165,0,0.4);
+    }
+    .lang-card:hover::before { transform: scaleX(1); }
+
+    .lang-script {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: block;
+    }
+    .lang-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #fff;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .lang-speakers {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ─── ARTICLES ─── */
+    .articles-section {
+      padding: 80px 28px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    /* featured first card */
+    .articles-grid .card:first-child {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 900px) {
+      .articles-grid .card:first-child {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(45,27,105,0.12);
+    }
+
+    .card-img {
+      aspect-ratio: 16/9;
+      background: var(--cream2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .articles-grid .card:first-child .card-img {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    /* Pattern backgrounds for card images */
+    .card-img.lang-hi { background: linear-gradient(135deg, #FF9933 0%, #ff6b35 100%); }
+    .card-img.lang-ta { background: linear-gradient(135deg, #8B1A1A 0%, #C0392B 100%); }
+    .card-img.lang-bn { background: linear-gradient(135deg, #006A4E 0%, #1A7A4A 100%); }
+    .card-img.lang-te { background: linear-gradient(135deg, #2D1B69 0%, #4A2FA0 100%); }
+    .card-img.lang-mr { background: linear-gradient(135deg, #FF6B35 0%, #E8581A 100%); }
+    .card-img.lang-kn { background: linear-gradient(135deg, #D4A017 0%, #F0A500 100%); }
+
+    .card-img-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+    }
+    .card-img-script {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 2.6rem;
+      color: rgba(255,255,255,0.9);
+      display: block;
+      line-height: 1.2;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .card-img-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .card-body { padding: 22px; }
+
+    .card-cat {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 8px;
+    }
+
+    .card-body h3 {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.15rem;
+      font-weight: 400;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      color: var(--charcoal);
+      transition: color 0.18s;
+    }
+    .card:hover .card-body h3 { color: var(--saffron); }
+
+    .card-body p {
+      font-size: 0.83rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .card-read {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.18s, color 0.18s;
+    }
+    .card:hover .card-read { gap: 9px; color: var(--saffron); }
+    .card-tag {
+      font-size: 0.7rem;
+      background: var(--cream2);
+      color: var(--mid);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── WHY LEARN STRIP ─── */
+    .why-strip {
+      background: var(--cream2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 28px;
+    }
+    .why-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .why-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 24px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      transform-origin: left;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(45,27,105,0.08); }
+    .why-card:hover::after { transform: scaleX(1); }
+
+    .why-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .why-card h3 {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--indigo);
+    }
+    .why-card p {
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ─── ABOUT STRIP ─── */
+    .about-section {
+      padding: 88px 28px;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .about-section { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      color: var(--charcoal);
+    }
+    .about-text h2 em { color: var(--saffron); font-style: normal; }
+
+    .about-text p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 28px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat strong {
+      display: block;
+      font-family: 'Yatra One', cursive;
+      font-size: 1.8rem;
+      color: var(--saffron);
+    }
+    .stat span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .testimonials { display: flex; flex-direction: column; gap: 18px; }
+    .testimonial {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      position: relative;
+      box-shadow: 0 2px 12px rgba(45,27,105,0.05);
+    }
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 12px; right: 18px;
+      font-family: 'Yatra One', cursive;
+      font-size: 4rem;
+      color: var(--cream2);
+      line-height: 1;
+    }
+    .testimonial p {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    .testimonial .t-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .t-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .t-avatar.a1 { background: #FFE0CC; }
+    .t-avatar.a2 { background: #D4F0E8; }
+    .t-avatar.a3 { background: #E0D4F0; }
+    .t-name { font-size: 0.78rem; font-weight: 700; color: var(--charcoal); }
+    .t-loc { font-size: 0.7rem; color: var(--mid); }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter {
+      background: linear-gradient(135deg, var(--saffron) 0%, #c94e16 100%);
+      padding: 64px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.06'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='40' cy='0' r='3'/%3E%3Ccircle cx='0' cy='40' r='3'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .newsletter > * { position: relative; }
+
+    .newsletter h2 {
+      font-family: 'Yatra One', cursive;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .newsletter p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.92rem;
+      margin-bottom: 30px;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 240px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .newsletter-form button {
+      padding: 13px 28px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.18s;
+    }
+    .newsletter-form button:hover { background: #1A0E44; transform: scale(1.03); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #120D30;
+      color: #aaa;
+      padding: 64px 28px 32px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 900px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 500px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    .footer-brand .logo {
+      display: inline-block;
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+    .footer-brand .logo-dot { color: var(--saffron); }
+    .footer-brand p { font-size: 0.81rem; line-height: 1.8; color: #666; max-width: 260px; }
+
+    .footer-lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .footer-lang-pills span {
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 3px 10px;
+      color: #666;
+    }
+
+    footer h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    footer ul li a {
+      font-size: 0.82rem;
+      color: #666;
+      transition: color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    footer ul li a::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--saffron);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.15s;
+      flex-shrink: 0;
+    }
+    footer ul li a:hover { color: #fff; }
+    footer ul li a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.76rem; color: #444; }
+    .footer-flag-mini {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+    }
+    .footer-flag-mini span {
+      height: 18px;
+      width: 7px;
+      border-radius: 1px;
+    }
+    .ff-s { background: var(--saffron); }
+    .ff-w { background: #fff; }
+    .ff-g { background: #138808; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 960px) {
+      nav > ul { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav-open { display: flex; flex-direction: column; position: fixed; inset: 70px 0 0 0; background: #fff; z-index: 9999; padding: 28px; overflow-y: auto; }
+      .mobile-nav-open > ul { display: flex; flex-direction: column; gap: 4px; }
+      .mobile-nav-open > ul > li > a { font-size: 1rem; padding: 12px 16px; }
+      .dropdown { position: static; border: none; box-shadow: none; min-width: 0; padding-left: 16px; display: none !important; }
+      .mobile-nav-open > ul > li.sub-open .dropdown { display: block !important; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-scripts { animation: fadeUp 0.6s ease both; }
+    .hero h1      { animation: fadeUp 0.6s 0.15s ease both; }
+    .hero p       { animation: fadeUp 0.6s 0.3s ease both; }
+    .hero-btns    { animation: fadeUp 0.6s 0.45s ease both; }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(240,165,0,0.4); }
+      50%       { box-shadow: 0 0 0 10px rgba(240,165,0,0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  🕉️ India's 22 official languages spoken by <span>1.4 billion</span> people — start your journey today
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-bindi"></span>BharatLingo
+    </a>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li>
+          <a href="#">Learn Languages <span class="caret">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="#">Learn Hindi</a></li>
+            <li><a href="#">Learn Tamil</a></li>
+            <li><a href="#">Learn Bengali</a></li>
+            <li><a href="#">Learn Telugu</a></li>
+            <li><a href="#">Learn Marathi</a></li>
+            <li><a href="#">Learn Kannada</a></li>
+            <li><a href="#">Learn Gujarati</a></li>
+            <li><a href="#">All Languages →</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Visit India <span class="caret">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="#">Best Time to Visit</a></li>
+            <li><a href="#">Top Destinations</a></li>
+            <li><a href="#">Travel Phrases</a></li>
+            <li><a href="#">Food Guide</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Indian Culture <span class="caret">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="#">Bollywood & Cinema</a></li>
+            <li><a href="#">Indian Music</a></li>
+            <li><a href="#">Festivals & Traditions</a></li>
+            <li><a href="#">Indian Food</a></li>
+            <li><a href="#">Classical Arts</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Resources <span class="caret">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="#">Best Language Apps</a></li>
+            <li><a href="#">Hindi Books</a></li>
+            <li><a href="#">Online Courses</a></li>
+            <li><a href="#">Script Guides</a></li>
+          </ul>
+        </li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Mandala SVGs -->
+  <svg class="hero-mandala" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="white" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="100" r="30" fill="none" stroke="white" stroke-width="0.5"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="0.5"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="0.5"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke="white" stroke-width="0.5"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke="white" stroke-width="0.5"/>
+    <polygon points="100,15 108,35 100,30 92,35" fill="white"/>
+    <polygon points="100,185 108,165 100,170 92,165" fill="white"/>
+    <polygon points="15,100 35,92 30,100 35,108" fill="white"/>
+    <polygon points="185,100 165,92 170,100 165,108" fill="white"/>
+    <circle cx="100" cy="100" r="8" fill="white" fill-opacity="0.3"/>
+    <circle cx="100" cy="10" r="4" fill="white" fill-opacity="0.5"/>
+    <circle cx="100" cy="190" r="4" fill="white" fill-opacity="0.5"/>
+    <circle cx="10" cy="100" r="4" fill="white" fill-opacity="0.5"/>
+    <circle cx="190" cy="100" r="4" fill="white" fill-opacity="0.5"/>
+    <circle cx="27" cy="27" r="3" fill="white" fill-opacity="0.4"/>
+    <circle cx="173" cy="27" r="3" fill="white" fill-opacity="0.4"/>
+    <circle cx="27" cy="173" r="3" fill="white" fill-opacity="0.4"/>
+    <circle cx="173" cy="173" r="3" fill="white" fill-opacity="0.4"/>
+  </svg>
+  <svg class="hero-mandala-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="65" fill="none" stroke="white" stroke-width="0.8"/>
+    <circle cx="100" cy="100" r="40" fill="none" stroke="white" stroke-width="1.2"/>
+    <circle cx="100" cy="100" r="20" fill="none" stroke="white" stroke-width="0.8"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="0.8"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="0.8"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke="white" stroke-width="0.8"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke="white" stroke-width="0.8"/>
+  </svg>
+
+  <div class="hero-flag-strip">
+    <div class="flag-s"></div>
+    <div class="flag-w"></div>
+    <div class="flag-g"></div>
+  </div>
+
+  <div class="hero-scripts">
+    <span class="hero-script-pill" title="Hindi">नमस्ते</span>
+    <span class="hero-script-pill" title="Tamil">வணக்கம்</span>
+    <span class="hero-script-pill" title="Bengali">নমস্কার</span>
+    <span class="hero-script-pill" title="Telugu">నమస్కారం</span>
+    <span class="hero-script-pill" title="Marathi">नमस्कार</span>
+    <span class="hero-script-pill" title="Kannada">ನಮಸ್ಕಾರ</span>
+  </div>
+
+  <h1>Learn Any<br><em>Indian Language</em>,<br>Explore Bharat.</h1>
+  <p>Your guide to India's incredible languages — from Hindi to Tamil, Bengali to Telugu. Millions of learners. One destination.</p>
+
+  <div class="hero-btns">
+    <a href="#languages" class="btn btn-saffron">Choose a Language</a>
+    <a href="#articles" class="btn btn-gold">Latest Articles</a>
+    <a href="#" class="btn btn-ghost">Start with Hindi</a>
+  </div>
+</section>
+
+<!-- LANGUAGES GRID -->
+<section class="languages-section" id="languages">
+  <div class="languages-inner">
+    <div class="section-title light">
+      <h2>Pick Your Language</h2>
+      <p>India has 22 official languages — each with its own script, culture, and world.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <span class="lang-script">हिंदी</span>
+        <span class="lang-name">Hindi</span>
+        <span class="lang-speakers">600M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">தமிழ்</span>
+        <span class="lang-name">Tamil</span>
+        <span class="lang-speakers">80M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">বাংলা</span>
+        <span class="lang-name">Bengali</span>
+        <span class="lang-speakers">230M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">తెలుగు</span>
+        <span class="lang-name">Telugu</span>
+        <span class="lang-speakers">90M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">मराठी</span>
+        <span class="lang-name">Marathi</span>
+        <span class="lang-speakers">83M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">ಕನ್ನಡ</span>
+        <span class="lang-name">Kannada</span>
+        <span class="lang-speakers">56M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">ગુજરાતી</span>
+        <span class="lang-name">Gujarati</span>
+        <span class="lang-speakers">60M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">ਪੰਜਾਬੀ</span>
+        <span class="lang-name">Punjabi</span>
+        <span class="lang-speakers">125M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">മലയാളം</span>
+        <span class="lang-name">Malayalam</span>
+        <span class="lang-speakers">38M+ speakers</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-script">اردو</span>
+        <span class="lang-name">Urdu</span>
+        <span class="lang-speakers">230M+ speakers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles-section" id="articles">
+  <div class="section-title">
+    <h2>Our Most Recent Content</h2>
+    <p>Deep dives into Indian languages, travel, culture, and much more.</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="articles-grid">
+
+    <!-- FEATURED -->
+    <article class="card">
+      <div class="card-img lang-hi">
+        <div class="card-img-content">
+          <span class="card-img-script">हिंदी सीखें</span>
+          <span class="card-img-label">Featured Guide</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">Learn Hindi</span>
+        <h3>The Complete Beginner's Guide to Learning Hindi in 2025</h3>
+        <p>From learning Devanagari script to mastering basic conversation — everything you need to start speaking Hindi confidently, with the best free and paid resources ranked.</p>
+        <div class="card-meta">
+          <a href="#" class="card-read">Read Guide →</a>
+          <span class="card-tag">Beginner</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img lang-ta">
+        <div class="card-img-content">
+          <span class="card-img-script">தமிழ்</span>
+          <span class="card-img-label">Tamil</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">Tamil Language</span>
+        <h3>Why Tamil is One of the World's Oldest Living Languages</h3>
+        <p>Tamil has over 2,000 years of literary history. Discover what makes it unique and how to start learning today.</p>
+        <div class="card-meta">
+          <a href="#" class="card-read">Read Article →</a>
+          <span class="card-tag">Culture</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img lang-bn">
+        <div class="card-img-content">
+          <span class="card-img-script">বাংলা</span>
+          <span class="card-img-label">Bengali</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">Learn Bengali</span>
+        <h3>Bengali Pronunciation Guide: Vowels, Consonants & Common Mistakes</h3>
+        <p>Bengali has a rich phonetic system. This guide breaks down sounds that English speakers struggle with most.</p>
+        <div class="card-meta">
+          <a href="#" class="card-read">Read Article →</a>
+          <span class="card-tag">Pronunciation</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img lang-te">
+        <div class="card-img-content">
+          <span class="card-img-script">తెలుగు</span>
+          <span class="card-img-label">Telugu</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">Visit India</span>
+        <h3>Best Time to Visit Rajasthan: Weather, Festivals & Insider Tips</h3>
+        <p>Rajasthan's golden forts and desert festivals are unmissable — here's exactly when and how to plan your trip.</p>
+        <div class="card-meta">
+          <a href="#" class="card-read">Read Article →</a>
+          <span class="card-tag">Travel</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img lang-mr">
+        <div class="card-img-content">
+          <span class="card-img-script">मराठी</span>
+          <span class="card-img-label">Marathi</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">Indian Music</span>
+        <h3>Bollywood Song Translation: "Kesariya" from Brahmastra Explained</h3>
+        <p>We break down the Hindi lyrics of Kesariya word-by-word, with cultural context and poetic nuance fully explained.</p>
+        <div class="card-meta">
+          <a href="#" class="card-read">Read Article →</a>
+          <span class="card-tag">Bollywood</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img lang-kn">
+        <div class="card-img-content">
+          <span class="card-img-script">ಕನ್ನಡ</span>
+          <span class="card-img-label">Kannada</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">Indian Food</span>
+        <h3>How to Order Food in India Using Local Languages</h3>
+        <p>Learn the key food phrases in Hindi, Tamil, and Kannada to navigate dhabas, restaurants, and street food markets like a local.</p>
+        <div class="card-meta">
+          <a href="#" class="card-read">Read Article →</a>
+          <span class="card-tag">Food & Travel</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- WHY LEARN STRIP -->
+<section class="why-strip">
+  <div class="why-inner">
+    <div class="section-title">
+      <h2>Why Learn an Indian Language?</h2>
+      <p>With over 1.4 billion people and 22 official languages, India is a linguistic treasure like no other.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🎬</span>
+        <h3>Bollywood & Cinema</h3>
+        <p>Understand Hindi films without subtitles. Enjoy Tamil, Telugu, and Malayalam cinema in their full emotional depth.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🧘</span>
+        <h3>Yoga, Vedas & Spirituality</h3>
+        <p>Read Sanskrit and Hindi texts in their original form. Unlock the true meaning behind mantras and ancient philosophy.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">💼</span>
+        <h3>Career & Business</h3>
+        <p>India is the world's fastest-growing major economy. Speaking Hindi or Tamil opens enormous professional doors.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🌍</span>
+        <h3>Diaspora Connections</h3>
+        <p>Connect with the 30+ million Indian diaspora worldwide — in the UK, USA, Canada, and beyond.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🎶</span>
+        <h3>Music & Poetry</h3>
+        <p>From ghazals to Carnatic classical — understanding the language transforms how you experience Indian music.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="background:#fff;">
+  <div class="about-section">
+    <div class="about-text">
+      <div class="about-badge">🇮🇳 Made with love for India</div>
+      <h2>A site for <em>language lovers,</em> India explorers & cultural enthusiasts</h2>
+      <p>Are you fascinated by India's incredible diversity of languages and cultures? You're in exactly the right place. BharatLingo was built to help learners worldwide connect with the subcontinent through its most powerful gateway: language.</p>
+      <p>Whether you're a complete beginner trying to say <strong>Namaste</strong> or an intermediate learner diving into Bollywood scripts — we've got you covered.</p>
+      <div class="about-stats">
+        <div class="stat"><strong>22+</strong><span>Languages Covered</span></div>
+        <div class="stat"><strong>500K+</strong><span>Monthly Readers</span></div>
+        <div class="stat"><strong>300+</strong><span>Articles Written</span></div>
+      </div>
+      <a href="#" class="btn btn-saffron">Meet the Team</a>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>The Hindi guide on BharatLingo is genuinely the best free resource I've found. I went from zero to basic conversation in three months using only this site.</p>
+        <div class="t-meta">
+          <div class="t-avatar a1">🧑</div>
+          <div>
+            <div class="t-name">Alex Turner</div>
+            <div class="t-loc">Language Learner, United Kingdom</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p>As a Tamil speaker, I love how accurately the articles explain Tamil grammar and culture to outsiders. No stereotypes, just real, respectful content.</p>
+        <div class="t-meta">
+          <div class="t-avatar a2">👩</div>
+          <div>
+            <div class="t-name">Priya Natarajan</div>
+            <div class="t-loc">Tamil Instructor, Singapore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p>I needed to learn basic Marathi before moving to Pune for work. BharatLingo's phrase guides were a lifesaver — my colleagues were genuinely impressed!</p>
+        <div class="t-meta">
+          <div class="t-avatar a3">🧑</div>
+          <div>
+            <div class="t-name">Ryo Tanaka</div>
+            <div class="t-loc">Software Engineer, Japan → Pune</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Stay Up-to-Date with BharatLingo</h2>
+  <p>New articles on Indian languages, travel, culture & Bollywood — delivered to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address…"/>
+    <button type="button">Subscribe — Free</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">BharatLingo</a>
+      <p>BharatLingo features in-depth guides on learning Indian languages, travelling across India, and exploring Indian culture — all in one place.</p>
+      <div class="footer-lang-pills">
+        <span>Hindi</span><span>Tamil</span><span>Bengali</span>
+        <span>Telugu</span><span>Marathi</span><span>Kannada</span>
+        <span>Gujarati</span><span>Punjabi</span>
+      </div>
+    </div>
+    <div>
+      <h4>Languages</h4>
+      <ul>
+        <li><a href="#">Learn Hindi</a></li>
+        <li><a href="#">Learn Tamil</a></li>
+        <li><a href="#">Learn Bengali</a></li>
+        <li><a href="#">Learn Telugu</a></li>
+        <li><a href="#">All Languages</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Visit India</a></li>
+        <li><a href="#">Indian Culture</a></li>
+        <li><a href="#">Bollywood</a></li>
+        <li><a href="#">Indian Food</a></li>
+        <li><a href="#">Festivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Advertise</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© BharatLingo, 2024–2025. All Rights Reserved.</p>
+    <div class="footer-flag-mini">
+      <span class="ff-s"></span>
+      <span class="ff-w"></span>
+      <span class="ff-g"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById('main-nav');
+    nav.classList.toggle('mobile-nav-open');
+    // toggle ul visibility inside
+    const ul = nav.querySelector('ul');
+    if (ul) ul.style.display = ul.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  // Mobile sub-menu toggle
+  document.querySelectorAll('nav > ul > li > a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      if (window.innerWidth <= 960 && this.nextElementSibling) {
+        e.preventDefault();
+        this.parentElement.classList.toggle('sub-open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
